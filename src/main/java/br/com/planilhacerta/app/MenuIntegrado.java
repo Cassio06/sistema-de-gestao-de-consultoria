@@ -38,12 +38,14 @@ public final class MenuIntegrado {
         try {
             while (true) {
                 exibirMenu();
-                int opcao = inteiro("Escolha uma opção: ", 0, 13);
-                if (opcao == 0) {
-                    return;
-                }
                 try {
+                    int opcao = inteiro("Escolha uma opção: ", 0, 13);
+                    if (opcao == 0) {
+                        return;
+                    }
                     executar(opcao);
+                } catch (OperacaoCancelada e) {
+                    System.out.println("Operação cancelada.");
                 } catch (IllegalArgumentException | IllegalStateException | IOException e) {
                     System.out.println("Não foi possível concluir a operação. " + e.getMessage());
                 }
@@ -71,6 +73,8 @@ public final class MenuIntegrado {
                 12. Listar contratos, projetos, faturas e pagamentos
                 13. Consultar fidelidade e recomendações
                  0. Sair
+
+                Em qualquer campo, digite /cancelar para voltar ao menu.
                 """);
     }
 
@@ -318,7 +322,11 @@ public final class MenuIntegrado {
         if (!entrada.hasNextLine()) {
             throw new FimDaEntrada();
         }
-        return entrada.nextLine().trim();
+        String resposta = entrada.nextLine().trim();
+        if (resposta.equalsIgnoreCase("/cancelar")) {
+            throw new OperacaoCancelada();
+        }
+        return resposta;
     }
 
     private String texto(String prompt) {
@@ -376,6 +384,10 @@ public final class MenuIntegrado {
                 System.out.println("Informe uma data válida no formato dd/mm/aaaa.");
             }
         }
+    }
+
+    private static final class OperacaoCancelada extends RuntimeException {
+        private static final long serialVersionUID = 1L;
     }
 
     private static final class FimDaEntrada extends RuntimeException {

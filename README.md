@@ -21,6 +21,8 @@ java -jar target/planilha-certa.jar
 
 O JAR abre o menu integrado. A opção **9** carrega dados fictícios. Use **6** para emitir o relatório, **7** para exportar CSV, **10** para emitir uma fatura e **11** para registrar o pagamento. A demonstração inclui uma etapa concluída, uma atrasada e uma pendente.
 
+Em qualquer campo de uma operação, digite `/cancelar` para descartar o que foi preenchido e voltar ao menu principal.
+
 Para rodar a demonstração em uma base separada, informe os diretórios antes de `-jar`, por exemplo:
 
 ```text
