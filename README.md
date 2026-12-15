@@ -1,49 +1,51 @@
-# Planilha Certa — Sistema de Gestão de Consultoria
+# Planilha Certa — Consulting Management System
 
-Projeto acadêmico de Programação Orientada a Objetos do iCEV, tema S10a.
+An object-oriented programming course project at iCEV, based on assignment S10a.
 
-## Executar
+<a name="executar"></a>
 
-Use JDK 17 ou superior. A primeira compilação baixa o Maven e as dependências pela rede.
+## Run the demo
 
-No Windows, execute pelo PowerShell. O script compila o projeto e abre o menu com saída UTF-8.
+Use JDK 17 or later. The first build downloads Maven and its dependencies.
+
+On Windows, run the following in PowerShell. The script builds the project and opens the menu with UTF-8 output.
 
 ```powershell
 .\run.ps1
 ```
 
-No Linux ou macOS:
+On Linux or macOS:
 
 ```sh
 ./mvnw clean verify
 java -jar target/planilha-certa.jar
 ```
 
-O JAR abre o menu integrado. A opção **9** carrega dados fictícios. Use **6** para emitir o relatório, **7** para exportar CSV, **10** para emitir uma fatura e **11** para registrar o pagamento. A demonstração inclui uma etapa concluída, uma atrasada e uma pendente.
+The JAR opens the integrated menu. Option **9** loads sample data. Choose **6** to generate the report, **7** to export a CSV file, **10** to issue an invoice, or **11** to record a payment. The demo includes one completed, one overdue, and one pending project stage.
 
-Em qualquer campo de uma operação, digite `/cancelar` para descartar o que foi preenchido e voltar ao menu principal.
+Enter `/cancelar` in any field to discard the current operation and return to the main menu.
 
-Para rodar a demonstração em uma base separada, informe os diretórios antes de `-jar`, por exemplo:
+To run the demo with a separate data store, specify the directories before `-jar`:
 
 ```text
 java "-Dconsultoria.dados=data-demo" "-Dconsultoria.relatorios=relatorios-demo" -jar target/planilha-certa.jar
 ```
 
-No Windows, `.\run.ps1 -Test` também roda os executáveis de regressão das branches.
+On Windows, `.\run.ps1 -Test` also runs the regression executables from the branches.
 
-## Fluxo integrado
+## Integrated workflow
 
-- **Cássio** implementa clientes, consultores, contratos, histórico e fila de alocação VIP por especialização e carga, com três vagas por consultor.
-- **Arthur** implementa projetos, etapas, status, atrasos e progresso. A conclusão da última etapa libera a vaga e reprocessa a fila.
-- **Cezar** implementa faturamento por etapa ou entrega, desconto VIP, fidelidade após pagamento e recomendações.
-- **Lukas** implementa o menu, a persistência JSON com backup, a exportação CSV e os relatórios no console e em PDF.
+- **Cássio** implemented customers, consultants, contracts, history, and the VIP allocation queue. The queue assigns work by specialization and workload, with up to three slots per consultant.
+- **Arthur** implemented projects, stages, status, delays, and progress. Completing the final stage frees a slot and runs the queue again.
+- **Cezar** implemented billing by stage or deliverable, VIP discounts, loyalty benefits after payment, and recommendations.
+- **Lukas** implemented the menu, JSON persistence with backups, CSV exports, and console and PDF reports.
 
-O sistema valida os vínculos ao salvar e carregar. O JSON integrado está em `data/consultoria.json`. Os PDFs são gerados em `relatorios_pdf/`. [Dados e backups](data/README.md)
+The system validates relationships when saving and loading. The integrated JSON file is `data/consultoria.json`. PDF reports are generated in `relatorios_pdf/`. See [Data and backups](data/README.md).
 
-## Documentação da P2
+## P2 documentation
 
-- [Enunciado S10a](docs/enunciados/S10a%20-%20Gest%C3%A3o%20de%20Consultoria.docx.pdf)
-- [Trabalho P2](docs/enunciados/Trabalho%20P2.pdf)
-- [Arquitetura](docs/ARQUITETURA.md)
-- [Relatório da P2 em PDF](docs/RELATORIO_FINAL_P2.pdf)
-- [Texto editável do relatório](docs/RELATORIO_P2.md)
+- [S10a assignment brief](docs/enunciados/S10a%20-%20Gest%C3%A3o%20de%20Consultoria.docx.pdf)
+- [P2 assignment](docs/enunciados/Trabalho%20P2.pdf)
+- [Architecture](docs/ARQUITETURA.md)
+- [P2 report (PDF)](docs/RELATORIO_FINAL_P2.pdf)
+- [Editable report](docs/RELATORIO_P2.md)
